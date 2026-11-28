@@ -10,7 +10,7 @@ int main() {ios_base::sync_with_stdio(0); cin.tie(0);
     cin >> N;
     int tmp;
     int tttmp;
-    int ttmp = 0;
+    long long int ttmp = 0;
     for (int i = 0; i < N; i++) {
         cin >> tmp;
         number.push_back(tmp);
@@ -26,9 +26,5 @@ int main() {ios_base::sync_with_stdio(0); cin.tie(0);
         }
         ttmp = ttmp + llog[i + 1];
     }
-    
-    for (int i = 0; i < N; i++) {
-        cout << llog[i] << " ";
-    } 
     cout << ttmp;
 }

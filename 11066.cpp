@@ -32,10 +32,12 @@ int money(int a, int b) {
         arr[a][b] = file[a] + file[b];
         return arr[a][b];
     }
-
+    if (arr[a][b] != -1) {
+        return arr[a][b];
+    }
 
     for (int i = 0; i < b - a; i++) {
-        int tttmp = money(a, a + i) + money(a + i + 1, b) + sum(a , b);
+        int tttmp = money(a,a + i) + money(a + i + 1,b) + sum(a , b);
 
         if (tttmp < min) {
             min = tttmp;

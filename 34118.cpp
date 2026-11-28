@@ -2,6 +2,7 @@
 #include<vector>
 #include<algorithm>
 #include<cmath>
+#include<limits.h>
 using namespace std;
 #define MAX 2006
 int trv [MAX][MAX];
@@ -22,7 +23,11 @@ void print_trv() {
 void update_a (int i, int j) {
     int prev = 0;
     if (i != 0) {
+<<<<<<< Updated upstream
         prev = trv[i - 1][j];
+=======
+        prev= trv[i - 1][j];
+>>>>>>> Stashed changes
     }
     trv[i][j] = min(prev + p1, trv[i][j]);
     for (int x = 0; x < 3; x++) {
@@ -74,7 +79,10 @@ int main () {
     }
    
     trv[0][0] = 0;
+<<<<<<< Updated upstream
     //print_trv();
+=======
+>>>>>>> Stashed changes
     for (int i = 0; i < N + 1; i++) {
         for (int j = 0; j < N + 1; j++) {
             if (i == 0 && j == 0) {
@@ -88,10 +96,15 @@ int main () {
                 update_a(i , j);
             }
             else if (va[i] == 0) {
+<<<<<<< Updated upstream
                 if (i > 0) {
                     trv[i][j] = trv[i - 1][j];
                 } else {
                     trv[i][j] = 0;
+=======
+                if (i != 0) {
+                trv[i][j] = trv[i - 1][j];
+>>>>>>> Stashed changes
                 }
             }
 
@@ -99,14 +112,18 @@ int main () {
                 update_b(i , j);
             }
             else if (vb[j] == 0) {
+<<<<<<< Updated upstream
                 if (j > 0) {
                     trv[i][j] = trv[i][j - 1];
                 } else {
                     trv[i][j] = 0;
+=======
+                if (j != 0) {
+                trv[i][j] = trv[i][j - 1];
+>>>>>>> Stashed changes
                 }
             }
         }
     }
-    print_trv();
-
+    cout << trv[N][N];
 }

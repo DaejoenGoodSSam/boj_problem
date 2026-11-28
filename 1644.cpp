@@ -37,7 +37,7 @@ int main () {ios_base :: sync_with_stdio;cin.tie(0);
     int arr[N + 1];
     fill(arr, arr + N + 1, true);
     arr[1] = false;
-    for (int i = 2; i < sqrt(N); i++) {
+    for (int i = 2; i <= sqrt(N); i++) {
         if (arr[i] == false) {
             continue;
         }
@@ -48,7 +48,6 @@ int main () {ios_base :: sync_with_stdio;cin.tie(0);
     for (int i = 2; i < N + 1; i++) {
         if (arr[i] == true) {
             prime.push_back(i);
-            cout << i << " ";
         }
     } 
     
